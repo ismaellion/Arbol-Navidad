@@ -1,0 +1,182 @@
+:root {
+  --letter-love: auto;
+  --letter: transparent;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  min-height: 100vh;
+  background: radial-gradient(circle at 50% 15%, #1d3557 0%, #091326 60%, #040812 100%);
+  overflow: hidden;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  touch-action: none;
+}
+
+.escena {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+}
+
+#lienzo-3d {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+
+.encabezado {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 720px;
+  padding: 0 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.titulo-navidad {
+  font-family: 'Cinzel Decorative', Georgia, serif;
+  font-size: clamp(1.75rem, 5.2vw, 3rem);
+  font-weight: 700;
+  color: #ffd166;
+  letter-spacing: 1px;
+  text-shadow: 0 0 16px rgba(255, 209, 102, 0.75), 0 3px 10px rgba(0, 0, 0, 0.8);
+  line-height: 1.1;
+}
+
+.Christmas_of_love {
+  width: 100%;
+  height: var(--letter-love);
+  background: var(--letter);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+.mensaje-tqm {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.15rem, 3.8vw, 1.8rem);
+  letter-spacing: 1.5px;
+  color: #f3e8ff;
+  text-shadow: 0 0 12px rgba(168, 85, 247, 0.95), 0 0 26px rgba(139, 92, 246, 0.8);
+}
+
+.destello {
+  font-size: 1.05rem;
+  color: #fde68a;
+  text-shadow: 0 0 10px #fbbf24;
+  animation: titilar 1.5s ease-in-out infinite alternate;
+}
+
+.pista-regalos {
+  margin-top: 2px;
+  font-size: clamp(0.75rem, 2.8vw, 0.9rem);
+  color: rgba(255, 255, 255, 0.9);
+  background: rgba(10, 20, 42, 0.68);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  padding: 4px 12px;
+  border-radius: 999px;
+  backdrop-filter: blur(6px);
+}
+
+.tarjeta-mensaje {
+  position: fixed;
+  inset: 0;
+  background: rgba(3, 7, 18, 0.62);
+  backdrop-filter: blur(5px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  z-index: 30;
+  opacity: 1;
+  transition: opacity 0.25s ease;
+}
+
+.tarjeta-mensaje.oculta {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.tarjeta-contenido {
+  width: 100%;
+  max-width: 380px;
+  background: linear-gradient(160deg, #172554 0%, #0f172a 100%);
+  border: 1px solid rgba(255, 209, 102, 0.45);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65), 0 0 25px rgba(168, 85, 247, 0.28);
+  border-radius: 20px;
+  padding: 24px 20px;
+  text-align: center;
+  color: #ffffff;
+}
+
+.contador-mensaje {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #ffd166;
+  margin-bottom: 10px;
+}
+
+.texto-mensaje {
+  font-size: clamp(1.2rem, 5vw, 1.5rem);
+  font-weight: 700;
+  line-height: 1.35;
+  color: #f8fafc;
+  text-shadow: 0 0 14px rgba(192, 132, 252, 0.45);
+  margin-bottom: 22px;
+}
+
+.acciones-tarjeta {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.btn-accion {
+  flex: 1;
+  background: linear-gradient(135deg, #9333ea, #6d28d9);
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  padding: 11px 14px;
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-cerrar {
+  background: rgba(255, 255, 255, 0.12);
+  color: #e2e8f0;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  padding: 11px 14px;
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+@keyframes titilar {
+  from { opacity: 0.45; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1.2); }
+}
